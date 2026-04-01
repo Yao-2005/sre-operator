@@ -1,0 +1,18 @@
+apiVersion: aiops.yao.io/v1alpha1
+kind: AutoHealPolicy
+metadata:
+  name: crash-app-policy
+  namespace: default   # 策略本身可以放在任意命名空间，建议 default
+spec:
+  namespaceSelector:
+    matchNames:
+      - test-apps
+  podSelector:
+    matchLabels:
+      app: crash-app
+  conditions:
+    - type: CrashLoopBackOff
+      threshold: 1
+  action: restart
+  enableLLMAnalysis: true
+  model: qwen:0.5b   # 确保你已在 Ollama 中拉取了该模型
